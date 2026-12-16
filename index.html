@@ -636,16 +636,6 @@ section.category {
   text-align: center;
 }
 
-.package-cta {
-  margin-top: 22px;
-  text-align: center;
-}
-
-.package-cta .order-btn {
-  max-width: 320px;
-  margin: 0 auto;
-}
-
 /* =========================================
    PACKAGE POPUP CONTENT
 ========================================= */
@@ -747,6 +737,304 @@ section.category {
 .package-detail-cta .order-btn {
   min-height: 44px;
   font-size: 0.88rem;
+}
+
+/* =========================================
+   PACKAGE LUXURY THEME (dark cocoa and gold)
+========================================= */
+
+.package-card,
+#packageOverlay .detail-sheet {
+  --text-primary: #f6ecdb;
+  --text-secondary: #c9b29a;
+  --border: rgba(214,175,104,0.24);
+  --serif: Georgia, "Noto Naskh Arabic", "Times New Roman", serif;
+  --gold-foil: linear-gradient(105deg, #b8893f, #f3dca0 45%, #c9a15a);
+  color: var(--text-primary);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(201,161,90,0.20), transparent 70%),
+    linear-gradient(160deg, #3a141d, #1c070c);
+  border: 1px solid rgba(214,175,104,0.55);
+}
+
+.package-card {
+  position: relative;
+  padding: 22px 22px 18px;
+  border-radius: 18px;
+}
+
+/* inner hairline frame */
+.package-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(214,175,104,0.26);
+  border-radius: 13px;
+  pointer-events: none;
+}
+
+.package-card.package-focus {
+  border-color: #d6af68;
+  box-shadow: 0 16px 34px rgba(12,3,6,0.55), 0 0 22px rgba(214,175,104,0.18);
+}
+
+.package-card .package-card-head {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.package-pax,
+.package-detail-title,
+.package-price,
+.package-detail-price,
+.package-detail-stat strong,
+.package-detail-info h3 {
+  font-family: var(--serif);
+}
+
+.package-card .package-pax,
+#packageOverlay .package-detail-title {
+  color: #f3dca0;
+  font-size: 1.35rem;
+}
+
+.package-card .package-price,
+#packageOverlay .package-detail-price {
+  text-align: center;
+  font-size: 1.45rem;
+  background: var(--gold-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.package-card .price-note,
+#packageOverlay .price-note {
+  -webkit-text-fill-color: var(--text-secondary);
+}
+
+.package-card .package-open-hint,
+#packageOverlay .package-detail-eyebrow,
+#packageOverlay .package-detail-stat strong,
+#packageOverlay .package-detail-info h3 {
+  color: #e5c583;
+}
+
+#packageOverlay .package-detail-eyebrow,
+#packageOverlay .package-detail-title {
+  text-align: center;
+}
+
+#packageOverlay .package-detail-price::after {
+  content: "◆";
+  display: block;
+  margin-top: 6px;
+  font-size: 0.6rem;
+  -webkit-text-fill-color: #c9a15a;
+}
+
+#packageOverlay .package-detail-stat {
+  background: rgba(214,175,104,0.07);
+  text-align: center;
+}
+
+#packageOverlay .close-btn {
+  background: #2a0d14;
+  border: 1px solid rgba(214,175,104,0.55);
+  color: #f3dca0;
+}
+
+/* tabs */
+.package-tabs {
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid rgba(214,175,104,0.45);
+  border-radius: 999px;
+  background: #240a11;
+}
+
+.package-tab {
+  min-height: 46px;
+  font-family: Georgia, "Noto Naskh Arabic", "Times New Roman", serif;
+  color: #e5c583;
+  border-color: transparent;
+  opacity: 1;
+}
+
+.package-tab.active {
+  color: #2a0d14;
+  font-weight: 800;
+  background: linear-gradient(105deg, #b8893f, #f3dca0 45%, #c9a15a);
+  border-color: #f3dca0;
+  box-shadow: 0 4px 18px rgba(214,175,104,0.35);
+  transform: none;
+}
+
+/* category tags */
+.category-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  font-family: Georgia, "Noto Naskh Arabic", "Times New Roman", serif;
+  font-size: 0.85rem;
+  color: #e5c583;
+  background: linear-gradient(160deg, #3a141d, #1c070c);
+  border-color: rgba(214,175,104,0.55);
+  box-shadow: inset 0 0 0 3px #240a11, inset 0 0 0 4px rgba(214,175,104,0.22);
+}
+
+.category-nav a.active {
+  color: #2a0d14;
+  font-weight: 800;
+  background: linear-gradient(105deg, #b8893f, #f3dca0 45%, #c9a15a);
+  border-color: #f3dca0;
+  box-shadow: 0 4px 16px rgba(214,175,104,0.35);
+}
+
+/* section headers */
+section.category {
+  margin-bottom: 0.9rem;
+}
+
+.category-toggle {
+  padding: 14px 18px;
+  border: 1px solid rgba(214,175,104,0.45);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgba(201,161,90,0.16), transparent 70%),
+    linear-gradient(160deg, #3a141d, #1c070c);
+}
+
+.category-name {
+  font-family: Georgia, "Noto Naskh Arabic", "Times New Roman", serif;
+  color: #f3dca0;
+}
+
+/* gold-rimmed circle with the arrow drawn inside */
+.chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-inline: 12px 0;
+  border: 1px solid rgba(214,175,104,0.55);
+  border-radius: 50%;
+  transform: none;
+  transition: background 0.25s ease;
+}
+
+.chevron::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #e5c583;
+  border-bottom: 2px solid #e5c583;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.category.open .category-toggle {
+  border-color: #d6af68;
+  box-shadow: 0 0 20px rgba(214,175,104,0.2);
+}
+
+.category.open .chevron {
+  transform: none;
+  background: linear-gradient(105deg, #b8893f, #f3dca0 45%, #c9a15a);
+}
+
+.category.open .chevron::before {
+  border-color: #2a0d14;
+  transform: translateY(2px) rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron::before {
+    transition: none;
+  }
+}
+
+/* ringing WhatsApp icon */
+.wa-ring {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.wa-ring svg {
+  width: 100%;
+  height: 100%;
+  animation: wa-shake 2.4s ease-in-out infinite;
+}
+
+.wa-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  animation: wa-pulse 2.4s ease-out infinite;
+}
+
+@keyframes wa-shake {
+  0%, 45%, 100% { transform: rotate(0); }
+  5%, 15%, 25%, 35% { transform: rotate(-16deg); }
+  10%, 20%, 30%, 40% { transform: rotate(16deg); }
+}
+
+@keyframes wa-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-ring svg,
+  .wa-ring::after {
+    animation: none;
+  }
+}
+
+/* product popup buttons */
+.order-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.order-buttons .order-btn {
+  min-height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(214,175,104,0.6);
+  background: linear-gradient(160deg, #3a141d, #1c070c);
+  color: #f3dca0;
+  font-weight: 700;
+  transition: transform 0.15s ease;
+}
+
+.order-buttons .order-btn[data-link="whatsapp"] {
+  grid-column: 1 / -1;
+  font-size: 0.88rem;
+  font-weight: 800;
+  background: linear-gradient(105deg, #b8893f, #f3dca0 45%, #c9a15a);
+  border-color: #c9a15a;
+  color: #2a0d14;
+}
+
+.order-buttons .order-btn:active {
+  transform: scale(0.97);
+}
+
+#packageOverlay .order-btn {
+  background: var(--gold-foil);
+  color: #2a0d14;
+  font-weight: 800;
+  border-radius: 999px;
 }
 
 /* =========================================
@@ -921,10 +1209,6 @@ html[lang="ar"] footer {
       <div class="package-grid" id="package-grid-chocolate" hidden></div>
       <div class="package-dots" id="packageDots"></div>
 
-      <div class="package-cta">
-        <a class="order-btn" data-link="whatsapp" target="_blank" rel="noopener" data-i18n="cta_book"></a>
-      </div>
-
     </div>
   </section>
 
@@ -1067,6 +1351,12 @@ html[lang="ar"] footer {
       <div class="order-buttons">
 
         <a class="order-btn" data-link="whatsapp" target="_blank" rel="noopener">
+          <span class="wa-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.25A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path transform="translate(5.6 5.6) scale(.53)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+          </span>
           <span data-i18n="cta_order"></span>
         </a>
 
@@ -1121,7 +1411,15 @@ html[lang="ar"] footer {
       </div>
 
       <div class="package-detail-cta">
-        <a class="order-btn" data-link="whatsapp" target="_blank" rel="noopener" data-i18n="cta_book"></a>
+        <a class="order-btn" data-link="whatsapp" target="_blank" rel="noopener">
+          <span class="wa-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.25A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path transform="translate(5.6 5.6) scale(.53)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+          </span>
+          <span data-i18n="cta_book"></span>
+        </a>
       </div>
 
     </div>
@@ -1266,7 +1564,7 @@ const T = {
     nav_box: "Box", nav_dragee: "Dragee", nav_bar: "Bar", nav_fingers: "Fingers & cigarettes",
     h_packages: "Party & Wedding Packages",
     pkg_intro: "Packages start from 30 guests and scale with guest count",
-    tab_combo: "Chocolate & savories", tab_choc: "Chocolate only",
+    tab_combo: "Chocolate and Salted Savory", tab_choc: "Chocolate only",
     delivery: "Delivery is currently free within Riyadh City",
     deposit: "Tray rental is currently complimentary for our valued customers. A separate refundable security deposit applies and is returned in full once the trays are returned in good condition after your event.",
     cta_book: "Inquire & book via WhatsApp",
