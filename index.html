@@ -490,8 +490,50 @@ section.category {
 
 .package-grid {
   display: flex;
-  flex-direction: column;
   gap: 14px;
+  overflow-x: auto;
+  padding: 22px 10%;
+  scrollbar-width: none;
+}
+
+.package-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.package-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.package-dots button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.package-dots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.32);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.package-dots button[aria-current="true"]::before {
+  width: 22px;
+  background: var(--gold);
+}
+
+.package-grid > .package-card {
+  flex: 0 0 100%;
 }
 
 .package-grid[hidden] {
@@ -877,6 +919,7 @@ html[lang="ar"] footer {
       
       <div class="package-grid" id="package-grid-combo"></div>
       <div class="package-grid" id="package-grid-chocolate" hidden></div>
+      <div class="package-dots" id="packageDots"></div>
 
       <div class="package-cta">
         <a class="order-btn" data-link="whatsapp" target="_blank" rel="noopener" data-i18n="cta_book"></a>
@@ -997,7 +1040,7 @@ html[lang="ar"] footer {
 
   <br>
 
-  <span class="footer-credit">Website made free by <a href="https://medelo.app" target="_blank" rel="noopener" style="color:inherit">Medelo Software</a></span>
+  <span class="footer-credit">Made free and powered by <a href="https://medelo.app" target="_blank" rel="noopener" style="color:inherit">Medelo Software</a></span>
 
 </footer>
 
@@ -1204,7 +1247,7 @@ const T = {
     pd_note: "حلويات الأعراس وخدمة التقديم متوفرتان بشكل منفصل مقابل رسوم إضافية. يرجى التواصل مع خدمة العملاء للاستفسار عن الأسعار وإضافتهما إلى الباقة عند الرغبة.",
     toggle: "EN",
     vat: "شامل الضريبة", cur: "ريال", allergies: "مسببات الحساسية: ",
-    best: "الأكثر مبيعًا", specialty: "تخصصنا", swiss: "سويسرية فاخرة",
+    best: "الأكثر مبيعًا", specialty: "تخصصنا",
     hint: "اضغط لعرض تفاصيل الباقة",
     pkg_name: (n) => `باقة ${n} شخص`,
     pkg_title_combo: (n) => `باقة شوكولاتة وموالح لـ ${n} شخص`,
@@ -1237,7 +1280,7 @@ const T = {
     pd_note: "Wedding sweets and serving service are available separately for an additional fee. Please contact customer service for pricing and to add them to your package.",
     toggle: "عربي",
     vat: "VAT Inclusive", cur: "SAR", allergies: "Allergies: ",
-    best: "Best Seller", specialty: "Our Specialty", swiss: "Premium Swiss",
+    best: "Best Seller", specialty: "Our Specialty",
     hint: "Tap for package details",
     pkg_name: (n) => `${n}-Guest Package`,
     pkg_title_combo: (n) => `Chocolate & Savories Package — ${n} Guests`,
@@ -1928,12 +1971,6 @@ const flavorBadges = {
   specialty: { key: "specialty", class: "badge-specialty" }
 };
 
-const SWISS_BADGE = {
-  key: "swiss",
-  class: "badge-specialty",
-  position: "bottom-right"
-};
-
 function buildCard(img, item, badges, onOpen) {
   const card = document.createElement("div");
   card.className = "card";
@@ -1992,8 +2029,6 @@ flavors.forEach((f) => {
     });
   }
 
-  badges.push(SWISS_BADGE);
-
   flavorGrid.appendChild(buildCard(img, f, badges, () => openDetail(img, f, false)));
 });
 }
@@ -2009,6 +2044,7 @@ const packageDetailPrice = document.getElementById("packageDetailPrice");
 const packageDetailGrid = document.getElementById("packageDetailGrid");
 const packageGridCombo = document.getElementById("package-grid-combo");
 const packageGridChocolate = document.getElementById("package-grid-chocolate");
+const packageDots = document.getElementById("packageDots");
 
 function packageStat(label, value) {
   return `
@@ -2228,13 +2264,14 @@ function updatePackageFocus() {
     return;
   }
 
-  const viewportCenter = window.innerHeight / 2;
+  const gridRect = visibleGrid.getBoundingClientRect();
+  const gridCenter = gridRect.left + gridRect.width / 2;
   let closestCard = null;
   let closestDistance = Infinity;
 
   cards.forEach((card) => {
     const rect = card.getBoundingClientRect();
-    const distance = Math.abs(viewportCenter - (rect.top + rect.height / 2));
+    const distance = Math.abs(gridCenter - (rect.left + rect.width / 2));
 
     if (distance < closestDistance) {
       closestDistance = distance;
@@ -2243,6 +2280,24 @@ function updatePackageFocus() {
   });
 
   cards.forEach((card) => card.classList.toggle("package-focus", card === closestCard));
+
+  if (packageDots.children.length !== cards.length) {
+    packageDots.replaceChildren(...cards.map((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `${i + 1} / ${cards.length}`);
+      dot.addEventListener("click", () => showPackage(i));
+      return dot;
+    }));
+  }
+
+  cards.forEach((card, i) => packageDots.children[i].setAttribute("aria-current", String(card === closestCard)));
+}
+
+function showPackage(index) {
+  const grid = !packageGridCombo.hidden ? packageGridCombo : packageGridChocolate;
+  pauseDrift();
+  grid.children[index].scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
 }
 
 function updateScrollState() {
@@ -2252,7 +2307,7 @@ function updateScrollState() {
 
 let scrollQueued = false;
 
-window.addEventListener("scroll", () => {
+function queueScrollUpdate() {
   if (scrollQueued) {
     return;
   }
@@ -2263,9 +2318,70 @@ window.addEventListener("scroll", () => {
     scrollQueued = false;
     updateScrollState();
   });
-}, { passive: true });
+}
+
+[window, packageGridCombo, packageGridChocolate].forEach((el) =>
+  el.addEventListener("scroll", queueScrollUpdate, { passive: true }));
 
 window.addEventListener("resize", () => requestAnimationFrame(updateScrollState));
+
+
+/* =========================================
+   PACKAGE CARDS SLOW AUTO-SCROLL
+========================================= */
+
+const DRIFT_SPEED = 25;       // px per second
+const DRIFT_RESUME_MS = 4000; // wait after the last touch or click
+
+let driftPos = 0;   // distance from the first card; kept here because scrollLeft gets rounded
+let driftDir = 1;
+let driftLast = 0;
+let driftPausedUntil = 0;
+
+function pauseDrift() {
+  driftPausedUntil = performance.now() + DRIFT_RESUME_MS;
+}
+
+[packageGridCombo, packageGridChocolate].forEach((grid) => {
+  ["pointerdown", "pointerup", "touchmove", "touchend", "wheel", "keydown"].forEach((type) =>
+    grid.addEventListener(type, pauseDrift, { passive: true }));
+});
+
+function drift(now) {
+  const elapsed = Math.min(now - driftLast, 100);
+  driftLast = now;
+  requestAnimationFrame(drift);
+
+  if (document.querySelector(".overlay.open")) {
+    pauseDrift();
+    return;
+  }
+
+  const grid = !packageGridCombo.hidden ? packageGridCombo : packageGridChocolate;
+  const max = grid.scrollWidth - grid.clientWidth;
+  const mouseOver = matchMedia("(hover: hover)").matches && grid.matches(":hover");
+
+  if (now < driftPausedUntil || mouseOver || max <= 0) {
+    return;
+  }
+
+  const actual = Math.abs(grid.scrollLeft); // negative in Arabic (RTL)
+
+  if (Math.abs(actual - driftPos) > 2) {
+    driftPos = actual; // the user or a tab switch moved it
+  }
+
+  driftPos = Math.min(max, Math.max(0, driftPos + driftDir * DRIFT_SPEED * elapsed / 1000));
+
+  if (driftPos >= max) driftDir = -1;
+  if (driftPos <= 0) driftDir = 1;
+
+  grid.scrollLeft = getComputedStyle(grid).direction === "rtl" ? -driftPos : driftPos;
+}
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  requestAnimationFrame(drift);
+}
 
 
 applyLang();
